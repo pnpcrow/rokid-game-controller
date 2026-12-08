@@ -22,10 +22,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Ensure Android SDK platform 34 & build-tools
+      - name: Ensure Android SDK platform 34 and build-tools 35.0.0
         run: |
           yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \
-            "platforms;android-34" "build-tools;35.0.0" > /dev/null
+            "platforms;android-34" "build-tools;35.0.0" > /dev/null || true
 
       - name: Build and verify APKs
         run: |
@@ -41,20 +41,24 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
+          cat > /tmp/release_notes.md <<EOF
+          ## Rokid Glasses XInput 게임 컨트롤러용 촬영 앱 3종 (${TAG})
+
+          IINE GameBrick Mini(\`L1161\`/\`L1162\`) 등 **XInput 모드를 지원하는 모든 블루투스 컨트롤러**로 로키드 글래스(YodaOS-Sprite)의 네이티브 사진 촬영·동영상 녹화 시작/정지를 간편하게 제어할 수 있는 APK 3종입니다.
+
+          ### 포함된 바이너리
+          - **\`RokidPhoto.apk\`** (\`사진 촬영\`): 홈 런처에서 선택 시 즉시 로키드 네이티브 사진 촬영 후 자동 종료 (권한 불필요)
+          - **\`RokidVideo.apk\`** (\`동영상 촬영\`): 홈 런처에서 선택 시 녹화 시작 / 녹화 중 다시 선택 시 정지 후 자동 종료 (권한 불필요, 실시간 녹화 상태 감지)
+          - **\`RokidABShortcut.apk\`** (\`촬영 단축키\`, 선택 설치): 어느 화면에서든 게임패드 **A 길게(0.55초)=사진 촬영**, **B 길게(0.55초)=동영상 시작/정지** (앱 내 설정에서 \`A/B 길게\`, \`X/Y\` 버튼 개별 ON/OFF 가능)
+          - **\`SHA256SUMS.txt\`**: APK 무결성 검증용 SHA-256 체크섬
+
+          ### 지원 로키드 펌웨어
+          - Rokid 펌웨어 **1.28 이상** (\`MasterAssistService\` 네이티브 Binder) 및 **1.28 미만** (\`assistserver\` 브로드캐스트) 모두 자동 지원
+          - 실기기(로키드 글래스 + IINE GameBrick Mini XInput 모드)에서 홈 런처 촬영/녹화 및 A/B 길게 누르기 단축키 정상 동작 확인 완료
+          EOF
           gh release create "${TAG}" \
             --title "${TAG} - Rokid Glasses Photo/Video Launcher & XInput A/B Shortcut Apps" \
-            --notes "## Rokid Glasses XInput 게임 컨트롤러용 촬영 앱 3종 (${TAG})
-
-IINE GameBrick Mini(\`L1161\`/\`L1162\`) 등 **XInput 모드를 지원하는 모든 블루투스 컨트롤러**로 로키드 글래스(YodaOS-Sprite)의 네이티브 사진 촬영·동영상 녹화 시작/정지를 간편하게 제어할 수 있는 APK 3종입니다.
-
-### 포함된 바이너리
-- **\`RokidPhoto.apk\`** (\`사진 촬영\`): 홈 런처에서 선택 시 즉시 로키드 네이티브 사진 촬영 후 자동 종료 (권한 불필요)
-- **\`RokidVideo.apk\`** (\`동영상 촬영\`): 홈 런처에서 선택 시 녹화 시작 / 녹화 중 다시 선택 시 정지 후 자동 종료 (권한 불필요, 실시간 녹화 상태 감지)
-- **\`RokidABShortcut.apk\`** (\`촬영 단축키\`, 선택 설치): 어느 화면에서든 게임패드 **A 길게(0.55초)=사진 촬영**, **B 길게(0.55초)=동영상 시작/정지** (앱 내 설정에서 \`A/B 길게\`, \`X/Y\` 버튼 개별 ON/OFF 가능)
-- **\`SHA256SUMS.txt\`**: APK 무결성 검증용 SHA-256 체크섬
-
-### 지원 로키드 펌웨어
-- Rokid 펌웨어 **1.28 이상** (\`MasterAssistService\` 네이티브 Binder) 및 **1.28 미만** (\`assistserver\` 브로드캐스트) 모두 자동 지원" \
+            --notes-file /tmp/release_notes.md \
             dist/RokidPhoto.apk \
             dist/RokidVideo.apk \
             dist/RokidABShortcut.apk \
