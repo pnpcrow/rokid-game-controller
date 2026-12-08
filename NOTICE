@@ -1,0 +1,7 @@
+rokid-game-controller
+Copyright 2026 pnpcrow
+
+This project references the Rokid Glasses MasterAssistService Binder protocol
+(IAssistServer / IAssistClient) and legacy assistserver scene broadcast protocol
+documented in Anezium/R08-Access-Bridge (Apache License 2.0):
+https://github.com/Anezium/R08-Access-Bridge

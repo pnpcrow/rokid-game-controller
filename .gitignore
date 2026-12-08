@@ -1,0 +1,23 @@
+# Build outputs & binaries (published via GitHub Releases)
+build/
+dist/
+*.apk
+*.idsig
+
+# Generated icon assets (re-generated automatically by build_all.sh)
+photo/res/mipmap-xxxhdpi/ic_launcher.png
+video/res/mipmap-xxxhdpi/ic_launcher.png
+shortcut/res/mipmap-xxxhdpi/ic_launcher.png
+
+# Signing keys & local secrets
+*.keystore
+*.jks
+local.properties
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.idea/
+*.iml
